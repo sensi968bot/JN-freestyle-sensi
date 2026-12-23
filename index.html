@@ -1,102 +1,81 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta
-name="viewport" content="width=device-width, initial-scale=1.0" /> <title>SENSI XT - Free Fire
-Sensitivity Generator</title> <style>
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport"
+content="width=device-width, initial-scale=1.0"> <title>SENSI XT - Free Fire Sensitivity
+Generator</title> <style>
 ● {
-margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva,
-Verdana, sans-serif; }
-body { background: radial-gradient(circle at top, #1b1f3b, #0d0f1a 70%); color: #f4f6fb; min-
-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-.app-wrapper { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 18px; }
-.card { background: rgba(25, 29, 50, 0.92); border: 1px solid rgba(0, 229, 255, 0.25); border-
-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); overflow: hidden; }
-.logo-header { display: flex; align-items: center; justify-content: center; gap: 14px; text-align:
-left; }
-.logo-badge { width: 54px; height: 54px; border-radius: 14px; background: linear-
-gradient(135deg, #00e5ff, #ff2e63); display: flex; align-items: center; justify-content: center; font-
-weight: 900; font-size: 20px; color: #0d0f1a; letter-spacing: 1px; flex-shrink: 0; box-shadow: 0 0
-18px rgba(0, 229, 255, 0.5); }
-.brand-text h1 { font-size: 24px; letter-spacing: 2px; background: linear-gradient(90deg, #00e5ff,
-#ff2e63); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.brand-text p { font-size: 12px; color: #a9b4d0; letter-spacing: 0.8px; margin-top: 2px; }
-.form-group { margin-bottom: 16px; }
-label { display: block; font-size: 13px; color: #cdd6f4; margin-bottom: 6px; font-weight: 600; }
-input { width: 100%; max-width: 100%; box-sizing: border-box; padding: 12px 14px; border-
-radius: 10px; border: 1px solid #353d66; background-color: #111426; color: #ffffff; font-size:
-15px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-input:focus { border-color: #00e5ff; box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2); }
-.playstyle-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.style-btn { padding: 11px; border-radius: 10px; border: 1px solid #353d66; background:
-#111426; color: #cdd6f4; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s
-ease; }
-.style-btn.active { border-color: #ff2e63; background: rgba(255, 46, 99, 0.18); color: #ffffff; box-
-shadow: 0 0 12px rgba(255, 46, 99, 0.35); }
-.generate-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background:
-linear-gradient(90deg, #00e5ff, #ff2e63); color: #0d0f1a; font-size: 16px; font-weight: 800; letter-
-spacing: 1px; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease; margin-top:
-6px; }
-.generate-btn:hover { opacity: 0.92; }
-.generate-btn:active { transform: scale(0.98); }
-.results-card { display: none; }
-.results-card.visible { display: block; }
-.results-title { font-size: 15px; color: #00e5ff; margin-bottom: 14px; text-align: center; letter-
-spacing: 0.8px; text-transform: uppercase; }
-.sensi-row { margin-bottom: 12px; } .sensi-header { display: flex; justify-content: space-between; font-size: 14px; margin-bottom:
-5px; }
-.sensi-value { font-weight: 700; color: #ff5c8a; }
-.bar-bg { width: 100%; height: 8px; background: #111426; border-radius: 999px; overflow:
-hidden; }
-.bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg,
-#00e5ff, #ff2e63); transition: width 0.35s ease; }
-.meta-note { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255,
-0.1); font-size: 12px; color: #a9b4d0; text-align: center; } </style> </head> <body> <div
-class="app-wrapper"> <!-- Card 1: Logo & Title --> <div class="card"> <div class="logo-
-header"> <div class="logo-badge">XT</div> <div class="brand-text"> <h1>SENSI XT</h1>
-<p>Free Fire Sensitivity Generator (Max 200)</p> </div> </div> </div>
-<!-- Card 2: Settings Form --> <div class="card"> <div class="form-group"> <label
-for="phoneModelInput">Phone Model Name</label> <input type="text" id="phoneModelInput"
-placeholder="e.g. Samsung Galaxy M31, POCO X3" value="Default Phone" /> </div>
-<div class="form-group"> <label for="dpiInput">Custom DPI (300 - 1200)</label> <input
-type="number" id="dpiInput" min="300" max="1200" value="411" placeholder="Enter your
-device DPI" /> </div>
-<div class="form-group"> <label>Playstyle</label> <div class="playstyle-options"> <button
-type="button" class="style-btn active" data-style="short">Short Range</button> <button
-type="button" class="style-btn" data-style="long">Long Range</button> </div> </div>
-<button type="button" class="generate-btn" id="generateBtn">GENERATE SENSITIVITY</
-button> </div>
-<!-- Card 3: Output Results --> <div class="card results-card" id="resultsCard"> <h2
-class="results-title">Recommended Settings</h2> <div id="resultsContainer"></div> <p
-class="meta-note" id="metaNote"></p> </div> </div>
-<script> let selectedStyle = 'short';
-const styleButtons = document.querySelectorAll('.style-btn'); styleButtons.forEach((btn) =>
-{ btn.addEventListener('click', () => { styleButtons.forEach((b) => b.classList.remove('active'));
-btn.classList.add('active'); selectedStyle = btn.dataset.style; }); });
-function clamp(value, min, max) { return Math.max(min, Math.min(max, Math.round(value))); }
-function generateSensitivity() { const phoneModel =
-document.getElementById('phoneModelInput').value.trim() || 'Android Device'; const rawDpi =
-Number(document.getElementById('dpiInput').value); const dpi = isNaN(rawDpi) || rawDpi <
-300 ? 300 : Math.min(rawDpi, 1200); document.getElementById('dpiInput').value = dpi;
-// Hash-based deterministic modifier derived from phone model name so every phone model
-gets unique tailored sensitivity let hash = 0; for (let i = 0; i < phoneModel.length; i++) { hash =
-(hash * 31 + phoneModel.charCodeAt(i)) % 100; } const modelModifier = (hash % 15) - 7; // -7
-to +7 variation
-const dpiFactor = (450 - dpi) * 0.04; // Lower DPI gets slightly higher sensitivity const styleOffset
-= selectedStyle === 'short' ? 12 : -8;
-const settings = [ { name: 'General', value: clamp(170 + modelModifier + dpiFactor + styleOffset,
-80, 200) }, { name: 'Red Dot', value: clamp(162 + modelModifier + dpiFactor + styleOffset * 0.8,
-70, 200) }, { name: '2x Scope', value: clamp(148 + modelModifier * 0.8 + dpiFactor + (selectedStyle === 'long' ? 8 : -4), 60, 200) }, { name: '4x Scope', value: clamp(135 +
-modelModifier * 0.7 + dpiFactor + (selectedStyle === 'long' ? 10 : -6), 50, 200) }, { name: 'Sniper
-Scope', value: clamp(110 + modelModifier * 0.5 + dpiFactor * 0.6 + (selectedStyle === 'long' ?
-12 : -6), 40, 200) }, { name: 'Free Look', value: clamp(125 + modelModifier * 0.4 + dpiFactor *
-0.5, 40, 200) } ];
-const container = document.getElementById('resultsContainer'); container.innerHTML = '';
-settings.forEach((item) => { const percent = (item.value / 200) * 100; const row =
-document.createElement('div'); row.className = 'sensi-row'; row.innerHTML = <div
-class="sensi-header"> <span>${item.name}</span> <span class="sensi-
-value">${item.value} / 200</span> </div> <div class="bar-bg"> <div
-class="bar-fill" style="width: ${percent}%"></div> </div> ;
-container.appendChild(row); });
-const styleLabel = selectedStyle === 'short' ? 'Short Range' : 'Long Range';
-document.getElementById('metaNote').textContent = Device: ${phoneModel} | $
-{styleLabel} | DPI: ${dpi};
-document.getElementById('resultsCard').classList.add('visible'); }
-document.getElementById('generateBtn').addEventListener('click', generateSensitivity); </
+box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva,
+Verdana, sans-serif; } body { background-color: #0b0f19; color: #ffffff; display: flex; justify-
+content: center; align-items: center; min-height: 100vh; padding: 20px; } .container { width:
+100%; max-width: 450px; background: #111827; border: 1px solid #1f2937; border-radius: 16px;
+padding: 24px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); } .header { text-align: center;
+margin-bottom: 24px; } .logo-box { width: 60px; height: 60px; background: linear-
+gradient(135deg, #3b82f6, #1d4ed8); border-radius: 12px; display: flex; justify-content: center;
+align-items: center; font-weight: bold; font-size: 24px; margin: 0 auto 12px auto; box-shadow: 0
+4px 12px rgba(59, 130, 246, 0.4); } .header h1 { font-size: 22px; color: #60a5fa; letter-spacing:
+1px; } .header p { font-size: 13px; color: #9ca3af; margin-top: 4px; } .form-group { margin-
+bottom: 16px; } label { display: block; font-size: 13px; color: #d1d5db; margin-bottom: 6px; }
+input, select { width: 100%; padding: 12px; background: #1f2937; border: 1px solid #374151;
+border-radius: 8px; color: white; font-size: 14px; outline: none; transition: border-color 0.2s; }
+input:focus, select:focus { border-color: #3b82f6; } .playstyle-container { display: flex; gap:
+10px; } .playstyle-btn { flex: 1; padding: 12px; background: #1f2937; border: 1px solid #374151;
+border-radius: 8px; color: #9ca3af; font-size: 14px; cursor: pointer; text-align: center; transition:
+all 0.2s; } .playstyle-btn.active { background: rgba(59, 130, 246, 0.15); border-color: #3b82f6;
+color: #60a5fa; font-weight: 600; } .generate-btn { width: 100%; padding: 14px; background:
+linear-gradient(135deg, #ef4444, #dc2626); border: none; border-radius: 8px; color: white; font-
+size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; box-shadow: 0 4px 15px
+rgba(239, 68, 68, 0.4); transition: opacity 0.2s; } .generate-btn:hover { opacity: 0.9; } .results
+{ margin-top: 24px; background: #1f2937; border-radius: 10px; padding: 16px; display:
+none; } .results h3 { font-size: 15px; color: #60a5fa; margin-bottom: 12px; text-align:
+center; } .result-item { display: flex; justify-content: space-between; padding: 8px 0; border-
+bottom: 1px solid #374151; font-size: 14px; } .result-item:last-child { border-bottom:
+none; } .result-value { font-weight: bold; color: #34d399; } </style> </head> <body> <div
+class="container"> <div class="header"> <div class="logo-box">XT</div> <h1>SENSI XT</h1>
+<p>Free Fire Sensitivity Generator (Max 200)</p> </div>
+<div class="form-group"> <label for="device">Phone Model Name</label> <input type="text"
+id="device" placeholder="e.g. Poco X3, Samsung A52"> </div>
+<div class="form-group"> <label for="ram">RAM Size</label> <select id="ram"> <option
+value="2">2 GB RAM</option> <option value="4">4 GB RAM</option> <option value="6">6 GB
+RAM</option> <option value="8">8 GB RAM</option> <option value="12">12 GB+ RAM</
+option> </select> </div>
+<div class="form-group"> <label for="dpi">Custom DPI (300 - 1200)</label> <input
+type="number" id="dpi" value="411" min="300" max="1200"> </div>
+<div class="form-group"> <label>Playstyle</label> <div class="playstyle-container"> <div
+class="playstyle-btn active" id="btn-short" onclick="setPlaystyle('short')">Short Range</div>
+<div class="playstyle-btn" id="btn-long" onclick="setPlaystyle('long')">Long Range</div> </div>
+</div> <button class="generate-btn" onclick="generateSensitivity()">GENERATE SENSITIVITY</
+button>
+<div class="results" id="resultsBox"> <h3>Generated Optimal Sensitivity</h3> <div
+class="result-item"><span>General:</span> <span class="result-value" id="res-general">-</
+span></div> <div class="result-item"><span>Red Dot:</span> <span class="result-value"
+id="res-reddot">-</span></div> <div class="result-item"><span>2X Scope:</span> <span
+class="result-value" id="res-2x">-</span></div> <div class="result-item"><span>4X Scope:</
+span> <span class="result-value" id="res-4x">-</span></div> <div class="result-
+item"><span>Sniper Scope:</span> <span class="result-value" id="res-sniper">-</span></div>
+<div class="result-item"><span>Free Look:</span> <span class="result-value" id="res-
+freelook">-</span></div> </div> </div>
+<script> let currentPlaystyle = 'short';
+function setPlaystyle(style) { currentPlaystyle = style; document.getElementById('btn-
+short').classList.toggle('active', style === 'short'); document.getElementById('btn-
+long').classList.toggle('active', style === 'long'); }
+function generateSensitivity() { const ram = parseInt(document.getElementById('ram').value);
+const dpi = parseInt(document.getElementById('dpi').value) || 411;
+// Base calculation logic scaling up to 200 based on RAM, DPI, and Playstyle let baseMultiplier =
+(ram >= 8) ? 0.9 : (ram >= 4 ? 1.0 : 1.15); let dpiFactor = dpi / 400;
+let general, reddot, scope2x, scope4x, sniper, freelook;
+if (currentPlaystyle === 'short') { general = Math.min(200, Math.round(155 * baseMultiplier * (1 /
+Math.sqrt(dpiFactor)))); reddot = Math.min(200, Math.round(145 * baseMultiplier * (1 /
+Math.sqrt(dpiFactor)))); scope2x = Math.min(200, Math.round(140 * baseMultiplier)); scope4x =
+Math.min(200, Math.round(135 * baseMultiplier)); sniper = Math.min(200, Math.round(85 *
+baseMultiplier)); freelook = Math.min(200, Math.round(90 * baseMultiplier)); } else { general =
+Math.min(200, Math.round(135 * baseMultiplier * (1 / Math.sqrt(dpiFactor)))); reddot =
+Math.min(200, Math.round(125 * baseMultiplier * (1 / Math.sqrt(dpiFactor)))); scope2x =
+Math.min(200, Math.round(120 * baseMultiplier)); scope4x = Math.min(200, Math.round(115 *
+baseMultiplier)); sniper = Math.min(200, Math.round(65 * baseMultiplier)); freelook =
+Math.min(200, Math.round(80 * baseMultiplier)); }
+// Ensure values don't fall below 50 general = Math.max(50, general); reddot = Math.max(50,
+reddot); scope2x = Math.max(50, scope2x); scope4x = Math.max(50, scope4x); sniper =
+Math.max(30, sniper); freelook = Math.max(50, freelook);
+document.getElementById('res-general').innerText = general; document.getElementById('res-
+reddot').innerText = reddot; document.getElementById('res-2x').innerText = scope2x;
+document.getElementById('res-4x').innerText = scope4x; document.getElementById('res-
+sniper').innerText = sniper; document.getElementById('res-freelook').innerText = freelook;
+document.getElementById('resultsBox').style.display = 'block'; } </script> </body> </html>
