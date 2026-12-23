@@ -1,0 +1,83 @@
+<!DOCTYPE
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Free Fire Sensitivity Generator</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background-color: #f4f4f9; }
+    .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    select, input, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    button { background-color: #ff5722; color: white; border: none; cursor: pointer; font-weight: bold; }
+    button:hover { background-color: #e64a19; }
+    .result { background: #e0f7fa; padding: 15px; border-radius: 4px; margin-top: 15px; display: none; }
+    .result h3 { margin-top: 0; color: #00796b; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Free Fire Sensitivity Generator</h2>
+  
+  <label for="ram">रैम (RAM) चुनें:</label>
+  <select id="ram">
+    <option value="2gb">2 GB</option>
+    <option value="4gb">4 GB</option>
+    <option value="6gb">6 GB</option>
+    <option value="8gb">8 MB / Plus</option>
+  </select>
+
+  <label for="dpi">DPI चुनें:</label>
+  <select id="dpi">
+    <option value="360">360 (Default)</option>
+    <option value="480">480</option>
+    <option value="560">560</option>
+    <option value="640">640</option>
+  </select>
+
+  <label for="style">प्लेस्टाइल चुनें:</label>
+  <select id="style">
+    <option value="drag">Drag Headshot</option>
+    <option value="oneTap">One Tap</option>
+    <option value="allRounder">All Rounder</option>
+  </select>
+
+  <button onclick="calculate()">सेंसिटिविटी बनाएँ</button>
+
+  <div id="output" class="result"></div>
+</div>
+
+<script>
+  function calculate() {
+    const ram = document.getElementById('ram').value;
+    const dpi = parseInt(document.getElementById('dpi').value);
+    const style = document.getElementById('style').value;
+
+    let gen, rd, two, four, sniper, ff;
+
+    if (dpi <= 360) {
+      gen = 95; rd = 90; two = 85; four = 80; sniper = 40; ff = 50;
+    } else if (dpi <= 560) {
+      gen = 90; rd = 85; two = 80; four = 75; sniper = 50; ff = 60;
+    } else {
+      gen = 85; rd = 80; two = 75; four = 70; sniper = 60; ff = 70;
+    }
+
+    if (style === 'oneTap') gen = Math.min(100, gen + 5);
+    if (ram === '2gb' || ram === '4gb') gen = Math.min(100, gen + 5);
+
+    const outputDiv = document.getElementById('output');
+    outputDiv.style.display = 'block';
+    outputDiv.innerHTML = `
+      <h3>आपकी सेटिंग्स:</h3>
+      <p>General: <b>${gen}</b></p>
+      <p>Red Dot: <b>${rd}</b></p>
+      <p>2x Scope: <b>${two}</b></p>
+      <p>4x Scope: <b>${four}</b></p>
+      <p>Sniper Scope: <b>${sniper}</b></p>
+      <p>Free Look: <b>${ff}</b></p>
+    `;
+  }
+</script>
+
+</body>
+</html>
